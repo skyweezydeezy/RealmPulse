@@ -25,12 +25,42 @@ local function formatLatency(value)
     return validLatency(value) and string.format("%d ms", value) or "Unavailable"
 end
 
-local indicator = CreateFrame("Frame", nil, Minimap)
+local indicator = CreateFrame("Frame", nil, UIParent)
 indicator:SetSize(16, 16)
-indicator:SetPoint("CENTER", Minimap, "CENTER", -Minimap:GetWidth() * 0.35, -Minimap:GetHeight() * 0.35)
 indicator:SetFrameStrata("HIGH")
-indicator:SetFrameLevel(Minimap:GetFrameLevel() + 8)
+indicator:SetClampedToScreen(true)
+indicator:SetMovable(true)
 indicator:EnableMouse(true)
+indicator:RegisterForDrag("LeftButton")
+
+local function restorePosition()
+    local position = RealmPulsePosition
+    indicator:ClearAllPoints()
+    if type(position) == "table" and type(position.x) == "number" and type(position.y) == "number" then
+        indicator:SetPoint("CENTER", UIParent, "BOTTOMLEFT",
+            position.x * UIParent:GetWidth(), position.y * UIParent:GetHeight())
+    else
+        indicator:SetPoint("CENTER", Minimap, "CENTER",
+            -Minimap:GetWidth() * 0.35, -Minimap:GetHeight() * 0.35)
+    end
+end
+
+indicator:RegisterEvent("PLAYER_LOGIN")
+indicator:SetScript("OnEvent", restorePosition)
+
+indicator:SetScript("OnDragStart", function(self)
+    if GameTooltip:IsOwned(self) then
+        GameTooltip:Hide()
+    end
+    self:StartMoving()
+end)
+
+indicator:SetScript("OnDragStop", function(self)
+    self:StopMovingOrSizing()
+    local x, y = self:GetCenter()
+    RealmPulsePosition = { x = x / UIParent:GetWidth(), y = y / UIParent:GetHeight() }
+    restorePosition()
+end)
 
 local dot = indicator:CreateTexture(nil, "OVERLAY")
 dot:SetAllPoints()
@@ -47,12 +77,13 @@ local function refresh()
         GameTooltip:AddLine(state[1], state[2], state[3], state[4])
         GameTooltip:AddDoubleLine("World", formatLatency(world), 1, 1, 1, 1, 1, 1)
         GameTooltip:AddDoubleLine("Home", formatLatency(home), 1, 1, 1, 1, 1, 1)
+        GameTooltip:AddLine("Left-drag to move", 0.75, 0.75, 0.75)
         GameTooltip:Show()
     end
 end
 
 indicator:SetScript("OnEnter", function(self)
-    GameTooltip:SetOwner(self, "ANCHOR_BOTTOMLEFT")
+    GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
     refresh()
 end)
 

@@ -1,6 +1,6 @@
 # RealmPulse
 
-RealmPulse puts a small latency light on the lower-left rim of the World of Warcraft: Forever minimap. Hover over it for World and Home latency. The light uses the World reading.
+RealmPulse adds a floating latency light to World of Warcraft: Forever. It starts on the lower-left rim of the minimap. Left-click and drag it anywhere on screen. The addon remembers its position after you log out or reload the UI. Hover over it for World and Home latency. The light uses the World reading.
 
 | Light | World latency |
 | --- | --- |
@@ -10,6 +10,8 @@ RealmPulse puts a small latency light on the lower-left rim of the World of Warc
 | Gray | Reading unavailable |
 
 The light displays the latest reading from WoW's built-in `GetNetStats()` API. WoW normally refreshes its latency averages about every 30 seconds.
+
+[Download RealmPulse.zip](https://github.com/skyweezydeezy/RealmPulse/raw/main/RealmPulse.zip)
 
 ## Install
 
