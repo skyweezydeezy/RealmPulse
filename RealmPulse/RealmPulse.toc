@@ -1,0 +1,6 @@
+## Interface: 16001
+## Title: RealmPulse
+## Notes: A world latency indicator on the minimap.
+## Version: 1.0.0
+
+RealmPulse.lua
