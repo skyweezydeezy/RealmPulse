@@ -26,7 +26,7 @@ local function formatLatency(value)
 end
 
 local indicator = CreateFrame("Frame", nil, UIParent)
-indicator:SetSize(16, 16)
+indicator:SetSize(28, 28)
 indicator:SetFrameStrata("HIGH")
 indicator:SetClampedToScreen(true)
 indicator:SetMovable(true)
@@ -62,8 +62,13 @@ indicator:SetScript("OnDragStop", function(self)
     restorePosition()
 end)
 
+local logo = indicator:CreateTexture(nil, "ARTWORK")
+logo:SetAllPoints()
+logo:SetTexture("Interface\\AddOns\\RealmPulse\\AddonIcon")
+
 local dot = indicator:CreateTexture(nil, "OVERLAY")
-dot:SetAllPoints()
+dot:SetSize(12, 12)
+dot:SetPoint("BOTTOMRIGHT", indicator, "BOTTOMRIGHT", 1, -1)
 dot:SetTexture("Interface\\AddOns\\RealmPulse\\PulseDot")
 
 local function refresh()

@@ -1,6 +1,6 @@
 # RealmPulse
 
-RealmPulse adds a floating latency light to World of Warcraft: Forever. It starts on the lower-left rim of the minimap. Left-click and drag it anywhere on screen. The addon remembers its position after you log out or reload the UI. Hover over it for World and Home latency. The light uses the World reading.
+RealmPulse adds a floating heartbeat badge with a color-changing latency light to World of Warcraft: Forever. It starts on the lower-left rim of the minimap. Left-click and drag it anywhere on screen. The addon remembers its position after you log out or reload the UI. Hover over it for World and Home latency. The light uses the World reading.
 
 | Light | World latency |
 | --- | --- |

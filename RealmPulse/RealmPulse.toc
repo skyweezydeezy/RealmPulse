@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: RealmPulse
 ## Notes: A world latency indicator you can move anywhere on screen.
-## Version: 1.1.1
+## Version: 1.1.2
 ## IconTexture: Interface\AddOns\RealmPulse\AddonIcon
 ## SavedVariables: RealmPulsePosition
 
