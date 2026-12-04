@@ -6,5 +6,6 @@
 ## IconTexture: Interface\AddOns\RealmPulse\AddonIcon
 ## SavedVariables: RealmPulsePosition
 ## X-Website: https://github.com/skyweezydeezy/RealmPulse
+## X-License: GPL-3.0
 
 RealmPulse.lua
