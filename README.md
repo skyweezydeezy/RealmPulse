@@ -20,3 +20,12 @@ The light displays the latest reading from WoW's built-in `GetNetStats()` API. W
 3. Check that `AddOns\RealmPulse\RealmPulse.toc` exists. Start WoW Forever and enable **RealmPulse** in the character selection screen's **AddOns** menu if needed.
 
 Targets WoW Forever 1.60.1 (interface 16001). Uses the built-in UI API and requires no dependencies.
+
+## Part of the WoW AddOns family
+
+RealmPulse works on its own and also comes in the [WoW AddOns](https://github.com/skyweezydeezy/WoW-AddOns) bundle with:
+
+- [Wayflare](https://github.com/skyweezydeezy/Wayflare): search NPCs on the World Map
+- [Coinwise](https://github.com/skyweezydeezy/Coinwise): decides what to vendor, auction or keep
+
+The [all-in-one Windows installer](https://github.com/skyweezydeezy/WoW-AddOns/releases/latest/download/Update-WoW-AddOns.zip) installs and updates all three. They don't depend on each other, and each keeps its own settings.
