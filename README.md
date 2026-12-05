@@ -21,14 +21,14 @@ The light displays the latest reading from WoW's built-in `GetNetStats()` API. W
 
 Targets WoW Forever 1.60.1 (interface 16001). Uses the built-in UI API and requires no dependencies.
 
-## Part of the WoW AddOns family
+## Part of the Forever Addons family
 
-RealmPulse works on its own and also comes in the [WoW AddOns](https://github.com/skyweezydeezy/WoW-AddOns) bundle with:
+RealmPulse works on its own and also comes in the [Forever Addons](https://github.com/skyweezydeezy/ForeverAddons) bundle with:
 
 - [Wayflare](https://github.com/skyweezydeezy/Wayflare): search NPCs on the World Map
 - [Coinwise](https://github.com/skyweezydeezy/Coinwise): decides what to vendor, auction or keep
 
-The [Windows setup](https://github.com/skyweezydeezy/WoW-AddOns/releases/latest/download/WoW-AddOns-Setup.exe) installs all three with a few clicks. They don't depend on each other, and each keeps its own settings.
+The [Windows setup](https://github.com/skyweezydeezy/ForeverAddons/releases/latest/download/ForeverAddons-Setup.exe) installs all three with a few clicks. They don't depend on each other, and each keeps its own settings.
 
 ## License
 
